@@ -52,7 +52,7 @@ async function startListening() {
       // 只保留歌名
       const title = res.txt.replace("#点歌", "").trim();
       // 点歌人昵称，歌名，时间戳
-      const diangeInsert = `INSERT INTO playlist(belongs_to_user, title) VALUES('${res.nn}', '${title}')`;
+      const diangeInsert = `INSERT INTO song(belongs_to_user, title) VALUES('${res.nn}', '${title}')`;
       db.query(diangeInsert, (err) => {
         console.log(err ? err.stack : ` -- [${res.nn}] 点了一首 ${title}`);
       });
